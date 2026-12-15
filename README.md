@@ -1,70 +1,81 @@
-# Getting Started with Create React App
+# rathacomputershop
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+**ខ្មែរកុំព្យូទ័រ — Khmer Computer Shop**
 
-## Available Scripts
+A Khmer-language computer shop website built with React (Create React App).
+គេហទំព័រហាងលក់កុំព្យូទ័រជាភាសាខ្មែរ បង្កើតឡើងដោយ React ជាមួយពណ៌សំខាន់ពណ៌ខៀវ។
 
-In the project directory, you can run:
+## Features
 
-### `npm start`
+- **Header** — sticky header, topbar, brand, navigation, search bar, cart button with item count badge and mobile menu
+- **Hero section** — blue gradient hero with headline, stats and an animated CSS laptop mockup
+- **Categories** — 6 product categories with counts; clicking a category filters the product grid
+- **Product cards** — SVG device illustrations, badges, discount %, SVG star ratings, spec chips and price
+- **Product detail page** — breadcrumb, quantity selector, stock and warranty info, specs table, related products
+- **Shopping cart** — slide-in drawer with quantity controls, remove item, subtotal, free shipping and checkout confirmation
+- **Toast notifications** — feedback when a product is added to the cart
+- **Footer** — brand info, social links, category links, contact details and opening hours
+- **Fully responsive** — mobile, tablet and desktop layouts
+- **100% Khmer** — Google Fonts `Kantumruy Pro` (body) and `Koulen` (display headings), Khmer numerals
+- **No external UI libraries** — all icons and product illustrations are inline SVG
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Tech stack
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- React 19 + Create React App (`react-scripts` 5)
+- React Context for cart state (`src/context/CartContext.jsx`)
+- Plain CSS with CSS variables (blue design tokens in `src/index.css`)
+- Testing Library + Jest
 
-### `npm test`
+## Getting started
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```bash
+# install dependencies
+npm install
 
-### `npm run build`
+# run the app in development mode (http://localhost:3000)
+npm start
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+# run the test suite
+npm test
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+# create a production build in the build/ folder
+npm run build
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Project structure
 
-### `npm run eject`
+```
+public/
+  index.html            Khmer lang, Google Fonts, metadata
+src/
+  App.js                page routing (home / product detail), filtering, search
+  App.css               layout + product grid + filter chips
+  index.css             design tokens, reset, buttons, toast, empty state
+  components/
+    Header.jsx          topbar, nav, search, cart badge, mobile menu
+    Hero.jsx            hero section
+    CategorySection.jsx category cards
+    ProductsSection.jsx filter chips, search note, product grid
+    ProductCard.jsx     product card
+    ProductDetail.jsx   product detail page
+    CartDrawer.jsx      slide-in cart with checkout
+    Footer.jsx          footer
+    Icons.jsx           inline SVG UI icons
+    DeviceIcon.jsx      inline SVG product illustrations
+  context/
+    CartContext.jsx     cart state, toast, drawer open/close
+  data/
+    products.js         7 categories + 15 products (Khmer)
+  utils/
+    format.js           formatPrice, discountPercent
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Notes
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+- The cart is in-memory React state (resets on page refresh) and checkout shows a demo confirmation — there is no payment backend.
+- Routing is state-based, so no router package is required.
+- All images are inline SVG/CSS illustrations; no external image assets.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Author
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+rathapoipet007 — https://github.com/rathapoipet007/rathacomputershop
