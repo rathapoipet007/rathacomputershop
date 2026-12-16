@@ -3,7 +3,7 @@ import App from './App';
 
 test('renders the Khmer computer shop storefront', () => {
   render(<App />);
-  const brandElements = screen.getAllByText('ខ្មែរកុំព្យូទ័រ');
+  const brandElements = screen.getAllByText('រដ្ឋា កុំព្យូទ័រ');
   expect(brandElements.length).toBeGreaterThan(0);
   expect(screen.getByText('ផលិតផលពេញនិយម')).toBeInTheDocument();
   expect(screen.getByText('MacBook Air M3 (13 អ៊ីញ)')).toBeInTheDocument();
