@@ -79,7 +79,7 @@ src/
 ## Project Review
 
 > Scope: review of the source in this repository, verified on 16 December 2026.
-> Checks run: `npm start` (dev server compiled successfully, no warnings), `npm run build` (production build succeeded — 81.63 kB gzip JS + 6.91 kB gzip CSS + 1.78 kB lazy chunk), `npm test` (3 of 4 tests passed — see issues below).
+> Checks run: `npm start` (dev server compiled successfully, no warnings), `npm run build` (production build succeeded — 81.63 kB gzip JS + 6.91 kB gzip CSS + 1.78 kB lazy chunk), `npm test` (all 4 tests passed; updated after commits `74638cc` and `571c08f`).
 
 ### Overall assessment
 
@@ -93,10 +93,10 @@ src/
 | UI & responsive design | 9/10 | Consistent blue design tokens, breakpoints in every component stylesheet |
 | State management | 8/10 | Clean Context + custom hook; cart is in-memory only |
 | Accessibility | 7/10 | Good ARIA baseline; drawer lacks focus management |
-| Testing | 5/10 | 4 tests exist, but 1 is stale and coverage is narrow |
-| Consistency | 7/10 | App, README and test disagree on the shop's brand name |
+| Testing | 6/10 | All 4 tests pass; coverage is still narrow |
+| Consistency | 8/10 | UI, test, page title and README title agree; meta description still uses the old name |
 | Production readiness | 4/10 | Demo checkout, no backend, deprecated CRA tooling |
-| **Overall** | **7.5/10** | Very good front-end demo; needs fixes before real use |
+| **Overall** | **8/10** | Very good front-end demo; tests are green, a few polish items remain |
 
 ### What is done well
 
@@ -112,8 +112,8 @@ src/
 
 **High priority**
 
-1. **Stale test breaks `npm test`** — `src/App.test.js:6` asserts the brand `ខ្មែរកុំព្យូទ័រ`, but the app now renders `រដ្ឋា កុំព្យូទ័រ` (`Header.jsx:90`, `Footer.jsx:35`). Result: `Tests: 1 failed, 3 passed, 4 total`. The test is the problem, not the app.
-2. **Brand name is inconsistent across docs/meta** — the README title/intro (`README.md:3`) and `public/index.html:10` meta description still say `ខ្មែរកុំព្យូទ័រ`, while the page title (`index.html:33`) and UI say `រដ្ឋា កុំព្យូទ័រ`. Pick one name and use it everywhere.
+1. ~~**Stale test breaks `npm test`**~~ — **Fixed** in commit `571c08f`: `src/App.test.js:6` now asserts `រដ្ឋា កុំព្យូទ័រ`, matching `Header.jsx:90` and `Footer.jsx:35`; `npm test` → 4 passed, 4 total.
+2. **Brand name is still inconsistent across docs/meta** — the README title (`README.md:3`) now reads `រដ្ឋាកុំព្យូទ័រ — RATHA Computer Shop` (no space after `រដ្ឋា`, unlike the UI), the `public/index.html:10` meta description still says `ហាងខ្មែរកុំព្យូទ័រ`, while the page title (`index.html:33`) and UI say `រដ្ឋា កុំព្យូទ័រ`. Pick one spelling (`រដ្ឋា កុំព្យូទ័រ`) and use it everywhere.
 
 **Medium priority**
 
@@ -133,7 +133,7 @@ src/
 
 ### Recommendations
 
-1. Fix the brand name everywhere (`App.test.js`, `README.md`, `index.html` meta) and get `npm test` green.
+1. ~~Fix the brand name everywhere (`App.test.js`, `README.md`, `index.html` meta) and get `npm test` green.~~ — **Done** for the test (commit `571c08f`, 4/4 green); remaining: align the spelling in `README.md:3` and `public/index.html:10`.
 2. Correct the `tel:` link and add feedback when the quantity reaches the stock limit.
 3. Lift the search term into `App` so the input clears together with the results.
 4. Persist the cart in `localStorage` and add focus trap/restore to `CartDrawer`.
@@ -143,7 +143,7 @@ src/
 
 ### Verdict
 
-A clean, attractive and thoughtfully localised front-end demo — **7.5/10** as a portfolio project. The architecture and styling are solid and easy to extend; the main blemishes are the stale brand assertion that fails one test, the brand mismatch between README/meta and the UI, and a few small UX inconsistencies. None of them is hard to fix.
+A clean, attractive and thoughtfully localised front-end demo — **8/10** as a portfolio project. The architecture and styling are solid and easy to extend. The stale brand assertion is fixed and the test suite is fully green (4/4); the remaining blemishes are the brand spelling mismatch between README/meta and the UI, plus a few small UX inconsistencies (phone link, search clear, stock-cap feedback). None of them is hard to fix.
 
 ## Author
 
