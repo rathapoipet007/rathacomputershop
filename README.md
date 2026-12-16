@@ -94,7 +94,7 @@ src/
 | State management | 8/10 | Clean Context + custom hook; cart is in-memory only |
 | Accessibility | 7/10 | Good ARIA baseline; drawer lacks focus management |
 | Testing | 6/10 | All 4 tests pass; coverage is still narrow |
-| Consistency | 8/10 | UI, test, page title and README title agree; meta description still uses the old name |
+| Consistency | 9/10 | Brand name `រដ្ឋាកុំព្យូទ័រ` is consistent across UI, docs, meta and tests |
 | Production readiness | 4/10 | Demo checkout, no backend, deprecated CRA tooling |
 | **Overall** | **8/10** | Very good front-end demo; tests are green, a few polish items remain |
 
@@ -112,8 +112,8 @@ src/
 
 **High priority**
 
-1. ~~**Stale test breaks `npm test`**~~ — **Fixed** in commit `571c08f`: `src/App.test.js:6` now asserts `រដ្ឋា កុំព្យូទ័រ`, matching `Header.jsx:90` and `Footer.jsx:35`; `npm test` → 4 passed, 4 total.
-2. **Brand name is still inconsistent across docs/meta** — the README title (`README.md:3`) now reads `រដ្ឋាកុំព្យូទ័រ — RATHA Computer Shop` (no space after `រដ្ឋា`, unlike the UI), the `public/index.html:10` meta description still says `ហាងខ្មែរកុំព្យូទ័រ`, while the page title (`index.html:33`) and UI say `រដ្ឋា កុំព្យូទ័រ`. Pick one spelling (`រដ្ឋា កុំព្យូទ័រ`) and use it everywhere.
+1. ~~**Stale test breaks `npm test`**~~ — **Fixed**: `src/App.test.js:6` asserts the brand `រដ្ឋាកុំព្យូទ័រ`; `npm test` → 4 passed, 4 total.
+2. ~~**Brand name was inconsistent across UI, docs, meta and tests**~~ — **Fixed**: the canonical spelling `រដ្ឋាកុំព្យូទ័រ` is now used everywhere — UI (`Header.jsx:90`, `Footer.jsx:35`), page title (`index.html:33`), meta description (`index.html:10`), README title (`README.md:3`), footer/hero body text and the test (`App.test.js:6`). No open high-priority issues remain.
 
 **Medium priority**
 
@@ -133,7 +133,7 @@ src/
 
 ### Recommendations
 
-1. ~~Fix the brand name everywhere (`App.test.js`, `README.md`, `index.html` meta) and get `npm test` green.~~ — **Done** for the test (commit `571c08f`, 4/4 green); remaining: align the spelling in `README.md:3` and `public/index.html:10`.
+1. ~~Fix the brand name everywhere (`App.test.js`, `README.md`, `index.html` meta) and get `npm test` green.~~ — **Done**: the brand is consistently `រដ្ឋាកុំព្យូទ័រ` across UI, docs, meta and tests; `npm test` → 4 passed, 4 total.
 2. Correct the `tel:` link and add feedback when the quantity reaches the stock limit.
 3. Lift the search term into `App` so the input clears together with the results.
 4. Persist the cart in `localStorage` and add focus trap/restore to `CartDrawer`.
@@ -143,7 +143,7 @@ src/
 
 ### Verdict
 
-A clean, attractive and thoughtfully localised front-end demo — **8/10** as a portfolio project. The architecture and styling are solid and easy to extend. The stale brand assertion is fixed and the test suite is fully green (4/4); the remaining blemishes are the brand spelling mismatch between README/meta and the UI, plus a few small UX inconsistencies (phone link, search clear, stock-cap feedback). None of them is hard to fix.
+A clean, attractive and thoughtfully localised front-end demo — **8/10** as a portfolio project. The architecture and styling are solid and easy to extend. The brand name is now consistent everywhere (`រដ្ឋាកុំព្យូទ័រ`) and the test suite is fully green (4/4); the remaining blemishes are a few small UX inconsistencies (phone link, search clear, stock-cap feedback) plus the longer-term cleanup items above. None of them is hard to fix.
 
 ## Author
 

@@ -87,7 +87,7 @@ export default function Header({ onNavigate, onSelectCategory, onSearch }) {
             </svg>
           </span>
           <span className="brand__text">
-            <span className="brand__name">រដ្ឋា កុំព្យូទ័រ</span>
+            <span className="brand__name">រដ្ឋាកុំព្យូទ័រ</span>
             <span className="brand__tag">RATHA Computer Shop</span>
           </span>
         </button>
